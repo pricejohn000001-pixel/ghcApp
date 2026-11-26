@@ -1476,3 +1476,29 @@
 {"_e":"metro:client_log","_t":1787631213279,"level":"log","data":["Judges data saved successfully"]}
 {"_e":"metro:client_log","_t":1787631213280,"level":"log","data":["Judges data initialized with 24 judges"]}
 {"_e":"metro:client_log","_t":1787631310872,"level":"warn","data":["InteractionManager has been deprecated and will be removed in a future release. Please refactor long tasks into smaller ones, and  use 'requestIdleCallback' instead."]}
+{"_e":"metro:bundling:failed","_t":1787631972329,"id":null,"message":"SyntaxError: D:\\Projects\\ghc_app\\src\\components\\CaseDetailsScreen.js: Expecting Unicode escape sequence \\uXXXX. (1476:1)\n\n  1474 |   });\n  1475 | };\n> 1476 | \\n  const sections = [\n       |  ^\n  1477 |     { type: 'sub_matters', data: subMatters.length > 0 ? subMatters : ['EMPTY'] },\n  1478 |     { type: 'linked_cases', data: linkedCases.length > 0 ? linkedCases : ['EMPTY'] },\n  1479 |     { type: 'documents', data: documents.length > 0 ? documents : ['EMPTY'] },","importStack":null,"filename":"src\\components\\CaseDetailsScreen.js","targetModuleName":null,"originModulePath":null}
+{"_e":"metro:bundling:failed","_t":1787631972546,"id":null,"message":"SyntaxError: D:\\Projects\\ghc_app\\src\\components\\CaseDetailsScreen.js: Expecting Unicode escape sequence \\uXXXX. (1476:1)\n\n  1474 |   });\n  1475 | };\n> 1476 | \\n  const sections = [\n       |  ^\n  1477 |     { type: 'sub_matters', data: subMatters.length > 0 ? subMatters : ['EMPTY'] },\n  1478 |     { type: 'linked_cases', data: linkedCases.length > 0 ? linkedCases : ['EMPTY'] },\n  1479 |     { type: 'documents', data: documents.length > 0 ? documents : ['EMPTY'] },","importStack":null,"filename":"src\\components\\CaseDetailsScreen.js","targetModuleName":null,"originModulePath":null}
+{"_e":"metro:bundling:started","_t":1787640890565,"id":"c","platform":"android","environment":null,"entry":"node_modules\\expo\\AppEntry.js"}
+{"_e":"metro:bundling:progress","_t":1787640890565,"id":"c","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1787640891386,"id":"c","total":1,"ms":821.8889}
+{"_e":"metro:client_log","_t":1787640894722,"level":"info","data":["🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙"]}
+{"_e":"metro:client_log","_t":1787640894924,"level":"log","data":["Initializing judges data..."]}
+{"_e":"metro:client_log","_t":1787640895056,"level":"log","data":["Using cached judges data"]}
+{"_e":"metro:client_log","_t":1787640895057,"level":"log","data":["Judges data initialized with 24 judges"]}
+{"_e":"root:init","_t":1793689268722,"format":"v0-jsonl","version":"56.1.21"}
+{"_e":"env:mode","_t":1793689268726,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1793689268735,"mode":"development","files":["../..\\..\\.env"],"env":{}}
+{"_e":"devserver:start","_t":1793689271219,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1793689273322,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1793689290761,"atlas":false,"workers":8,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1793700060376,"id":"2","platform":"android","environment":null,"entry":"node_modules\\expo\\AppEntry.js"}
+{"_e":"metro:bundling:progress","_t":1793700060377,"id":"2","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1793700066612,"id":"2","total":1,"ms":6235.6307}
+{"_e":"metro:client_log","_t":1793700069371,"level":"info","data":["🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙"]}
+{"_e":"metro:client_log","_t":1793700069513,"level":"log","data":["Initializing judges data..."]}
+{"_e":"metro:client_log","_t":1793700069545,"level":"log","data":["Fetching fresh judges data from website..."]}
+{"_e":"metro:client_log","_t":1793700070220,"level":"error","data":["Error fetching judges from website:","[Error: fetch failed: javax.net.ssl.SSLHandshakeException: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.]"]}
+{"_e":"metro:client_log","_t":1793700070249,"level":"error","data":["Error getting judges data:","[Error: fetch failed: javax.net.ssl.SSLHandshakeException: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.]"]}
+{"_e":"metro:client_log","_t":1793700070317,"level":"log","data":["Using cached judges data as fallback"]}
+{"_e":"metro:client_log","_t":1793700070318,"level":"log","data":["Judges data initialized with 24 judges"]}
+{"_e":"metro:client_log","_t":1793700071172,"level":"error","data":["Error in fetchHolidaysData:","[Error: Failed to fetch holidays: 500]"]}

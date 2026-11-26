@@ -13,9 +13,10 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../theme";
 import { formatLocalizedNumber, localizeDigitsInText } from "../utils/localization";
+import { getApiToken } from "../utils/secureToken";
 
 const ERROR_RED = "#EF4444";
-const CASE_STATUS_BEARER_TOKEN = process.env.EXPO_PUBLIC_API_TOKEN;
+const CASE_STATUS_BEARER_TOKEN = getApiToken();
 
 const hexToRgba = (hex, alpha) => {
   if (!hex || typeof hex !== "string") {

@@ -18,6 +18,7 @@ import { CameraView, useCameraPermissions } from "expo-camera";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../theme";
 import { formatLocalizedNumber, localizeDigitsInText } from "../utils/localization";
+import { getApiToken, getAuthHeaders } from "../utils/secureToken";
 
 const ERROR_RED = "#EF4444";
 
@@ -104,7 +105,7 @@ export const CaseHistoryScreen = ({ scrollY, onViewDetails }) => {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.EXPO_PUBLIC_API_TOKEN}`,
+            Authorization: `Bearer ${getApiToken()}`,
           },
         });
 
@@ -203,7 +204,7 @@ export const CaseHistoryScreen = ({ scrollY, onViewDetails }) => {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.EXPO_PUBLIC_API_TOKEN}`,
+            Authorization: `Bearer ${getApiToken()}`,
           },
         });
 

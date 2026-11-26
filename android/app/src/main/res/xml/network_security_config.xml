@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 
+      Base security configuration:
+      - cleartextTrafficPermitted="false": Disables insecure unencrypted HTTP across the entire app.
+      - trust-anchors: Only pre-installed OS system certificates are trusted.
+        User-installed CA certificates (such as those used by proxy tools like Burp Suite, Charles Proxy, and Fiddler) 
+        are completely rejected, blocking unauthorized network interception and credential harvesting.
+    -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">ghcservices.assam.gov.in</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
+

@@ -1,4 +1,5 @@
 import axios from "axios";
+import { getApiToken } from "./utils/secureToken";
 
 const APP_ENVIRONMENT = "prod";
 let axiosBaseUrl, appOrigin;
@@ -24,7 +25,7 @@ axiosInstance.interceptors.request.use(
     
     // Add Bearer Token for cis-api endpoints
     if (config.url && config.url.includes("/cis-api/")) {
-      config.headers["Authorization"] = `Bearer ${process.env.EXPO_PUBLIC_API_TOKEN}`;
+      config.headers["Authorization"] = `Bearer ${getApiToken()}`;
     }
     
     return config;

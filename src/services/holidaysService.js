@@ -1,3 +1,5 @@
+import { getAuthHeaders } from '../utils/secureToken';
+
 /**
  * Determines the holiday category based on the holiday name.
  * Default is "Public".
@@ -44,10 +46,7 @@ export const fetchHolidaysData = async (year = new Date().getFullYear()) => {
   try {
     const response = await fetch(`https://ghcservices.assam.gov.in/cis-api/api/v1/system/holidays?year=${year}`, {
       method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.EXPO_PUBLIC_API_TOKEN}`
-      }
+      headers: getAuthHeaders()
     });
 
     if (!response.ok) {
