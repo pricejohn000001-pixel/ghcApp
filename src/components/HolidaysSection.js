@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Linking, Animated, Dimensions, PanResponder, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { FontAwesome6 } from "@expo/vector-icons";
@@ -20,13 +20,30 @@ export const HolidaysSection = ({ tags, holidays, calendarConfig, parentScrollRe
   const translateX = useRef(new Animated.Value(0)).current;
   const calendarRef = useRef(null);
   const [calendarY, setCalendarY] = useState(0);
+  const highlightTimerRef = useRef(null);
+  const currentYear = new Date().getFullYear();
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+    };
+  }, []);
 
   const animateTransition = (dir) => {
     translateX.setValue(dir > 0 ? width : -width);
     Animated.timing(translateX, { toValue: 0, duration: 250, useNativeDriver: true }).start();
   };
 
+  const clearHighlight = () => {
+    if (highlightTimerRef.current) {
+      clearTimeout(highlightTimerRef.current);
+      highlightTimerRef.current = null;
+    }
+    setHighlightedDays([]);
+  };
+
   const goPrev = () => {
+    clearHighlight();
     animateTransition(-1);
     setMonth((prev) => {
       if (prev === 0) {
@@ -38,6 +55,7 @@ export const HolidaysSection = ({ tags, holidays, calendarConfig, parentScrollRe
   };
 
   const goNext = () => {
+    clearHighlight();
     animateTransition(1);
     setMonth((prev) => {
       if (prev === 11) {
@@ -122,15 +140,32 @@ export const HolidaysSection = ({ tags, holidays, calendarConfig, parentScrollRe
     const isCurrentHoliday = isCurrentMonthYear && !isNaN(startDayNum) && todayDay >= startDayNum && todayDay <= endDayNum;
 
     const handlePress = () => {
-      if (parentScrollRef && parentScrollRef.current) {
-        parentScrollRef.current.scrollToOffset({ offset: sectionY + calendarY, animated: true });
-      }
       const days = [];
       if (!isNaN(startDayNum)) {
         for (let i = startDayNum; i <= endDayNum; i++) days.push(i);
       }
+
+      if (h.month !== undefined && h.year !== undefined && (h.month !== month || h.year !== year)) {
+        setMonth(h.month);
+        setYear(h.year);
+      }
+
       setHighlightedDays(days);
-      setTimeout(() => setHighlightedDays([]), 3000);
+      if (highlightTimerRef.current) {
+        clearTimeout(highlightTimerRef.current);
+      }
+      highlightTimerRef.current = setTimeout(() => {
+        setHighlightedDays([]);
+        highlightTimerRef.current = null;
+      }, 4500);
+
+      const scroller = parentScrollRef?.current;
+      const targetOffset = Math.max(0, sectionY + calendarY - 12);
+      if (scroller && typeof scroller.scrollToOffset === "function") {
+        scroller.scrollToOffset({ offset: targetOffset, animated: true });
+      } else if (scroller?.getNode && typeof scroller.getNode()?.scrollToOffset === "function") {
+        scroller.getNode().scrollToOffset({ offset: targetOffset, animated: true });
+      }
     };
 
     const monthNames = t("months_short", { returnObjects: true });
@@ -143,7 +178,8 @@ export const HolidaysSection = ({ tags, holidays, calendarConfig, parentScrollRe
       ? t("home.working_saturday_short")
       : t(`holiday_badges.${h.badge}`, h.badge);
     const badgeColor = getBadgeColor(h, statusColors);
-    const activeBorderColor = isCurrentHoliday ? colors.accent : "transparent";
+    const isHighlightedCard = !isNaN(startDayNum) && highlightedDays.includes(startDayNum);
+    const activeBorderColor = (isCurrentHoliday || isHighlightedCard) ? colors.accent : "transparent";
     const badgeGradient = [withAlpha(badgeColor, 0.92), badgeColor];
 
     return (
@@ -154,7 +190,7 @@ export const HolidaysSection = ({ tags, holidays, calendarConfig, parentScrollRe
       >
         <View style={[
           styles.holidayCard,
-          isCurrentHoliday && styles.holidayCardActive,
+          (isCurrentHoliday || isHighlightedCard) && styles.holidayCardActive,
           { borderColor: activeBorderColor },
         ]}>
           <LinearGradient
@@ -213,7 +249,7 @@ export const HolidaysSection = ({ tags, holidays, calendarConfig, parentScrollRe
           onPrev={goPrev} 
           onNext={goNext} 
           highlightedDays={highlightedDays} 
-          config={calendarConfig?.[month]}
+          config={year === currentYear ? calendarConfig?.[month] : undefined}
         />
       </Animated.View>
       <View style={styles.tagsRow}>

@@ -16,7 +16,8 @@ export const CalendarGrid = ({ month, year, onPrev, onNext, highlightedDays = []
   const firstWeekday = useMemo(() => new Date(year, month, 1).getDay(), [month, year]);
   const dayLabels = useMemo(() => t("days_short", { returnObjects: true }), [t]);
   const today = new Date();
-  const isCurrentMonth = year === today.getFullYear() && month === today.getMonth();
+  const isCurrentYear = year === today.getFullYear();
+  const isCurrentMonth = isCurrentYear && month === today.getMonth();
   const todayDate = isCurrentMonth ? today.getDate() : null;
   const saturdays = useMemo(() => {
     const list = [];
@@ -33,11 +34,12 @@ export const CalendarGrid = ({ month, year, onPrev, onNext, highlightedDays = []
   }, [i18n.language, month, year, t]);
 
   const monthConfig = useMemo(() => {
+    if (!isCurrentYear) return { singles: [], satPolicy: null };
     if (config) return config;
-    
-    // Fallback or empty config if none provided
+
+    // Fallback for current year if API config hasn't loaded yet
     return { singles: [], satPolicy: "2nd_4th_holiday" };
-  }, [config]);
+  }, [config, isCurrentYear]);
 
   const cells = useMemo(() => {
     const total = 42; // 6 rows x 7 cols
@@ -84,11 +86,11 @@ export const CalendarGrid = ({ month, year, onPrev, onNext, highlightedDays = []
                 if (isHighlighted) {
                   bubbleStyle = [styles.dayBubble, styles.highlightedDayBubble];
                   textStyle = [styles.dayText, styles.highlightedDayText];
-                } else if (single) {
+                } else if (isCurrentYear && single) {
                   const color = statusColors[single.type];
                   bubbleStyle = [styles.dayBubble, { backgroundColor: color }];
                   textStyle = [styles.dayText, styles.statusDayText];
-                } else {
+                } else if (isCurrentYear) {
                   if (monthConfig.satPolicy === "2nd_4th_holiday" && dow === 6) {
                     idx = saturdays.indexOf(day) + 1; // 1-based
                     const isHolidaySat = idx === 2 || idx === 4;
@@ -108,11 +110,14 @@ export const CalendarGrid = ({ month, year, onPrev, onNext, highlightedDays = []
                   {day ? (
                     <>
                       {isHighlighted ? (
-                        <View style={[bubbleStyle, { transform: [{ scale: 1.1 }] }]}>
-                          <Text style={textStyle}>{formatLocalizedNumber(day, i18n.language)}</Text>
+                        <View key="hl-wrap" style={styles.highlightWrap}>
+                          <View style={bubbleStyle}>
+                            <Text style={textStyle}>{formatLocalizedNumber(day, i18n.language)}</Text>
+                          </View>
+                          <View pointerEvents="none" style={styles.highlightRing} />
                         </View>
                       ) : (
-                        <View style={bubbleStyle}>
+                        <View key="std-bubble" style={bubbleStyle}>
                           <Text style={textStyle}>{formatLocalizedNumber(day, i18n.language)}</Text>
                         </View>
                       )}
@@ -181,12 +186,30 @@ const createStyles = (colors, radius, spacing, fonts) =>
       width: 28,
       height: 28,
       borderRadius: 8,
-      overflow: "hidden",
+      borderWidth: 0,
+      borderColor: "transparent",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    highlightWrap: {
+      width: 36,
+      height: 36,
       alignItems: "center",
       justifyContent: "center",
     },
     highlightedDayBubble: {
+      width: 30,
+      height: 30,
+      borderRadius: 9,
       backgroundColor: colors.accent,
+      borderWidth: 2,
+      borderColor: colors.textInverse,
+    },
+    highlightRing: {
+      position: "absolute",
+      width: 36,
+      height: 36,
+      borderRadius: 11,
       borderWidth: 2,
       borderColor: colors.accent,
     },
