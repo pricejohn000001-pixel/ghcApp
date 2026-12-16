@@ -21,7 +21,7 @@ import { CaseDetailsScreen } from "./src/components/CaseDetailsScreen";
 import { ThemeProvider, useAppTheme } from "./src/theme";
 import "./src/i18n";
 
-import { initializeJudgesData } from "./src/services/judgesDataService";
+import { initializeJudgesData, getJudgesData, loadCachedJudgesData } from "./src/services/judgesDataService";
 import { fetchHolidaysData } from "./src/services/holidaysService";
 
 export default function App() {
@@ -51,10 +51,18 @@ function AppContent() {
   useEffect(() => {
     const loadData = async () => {
       try {
-        // Load Judges
+        // Hydrate cached judges immediately, then fetch live data
+        const cachedJudges = await loadCachedJudgesData();
+        if (cachedJudges && cachedJudges.length > 0) {
+          setJudgesData(cachedJudges);
+          setSelectedJudgeIndex((prev) => (prev >= cachedJudges.length ? 0 : prev));
+        }
+
+        // Load live Judges
         const jData = await initializeJudgesData();
         if (jData && jData.length > 0) {
           setJudgesData(jData);
+          setSelectedJudgeIndex((prev) => (prev >= jData.length ? 0 : prev));
         }
 
         // Load Holidays
@@ -168,9 +176,26 @@ function AppContent() {
     return () => sub.remove();
   }, [historyIndex, showWebView, canGoBack, searchOpen, portfolioOpen, causeOpen, drawerOpen]);
 
-  const onRefresh = useCallback(() => {
+  const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    setTimeout(() => setRefreshing(false), 800);
+    try {
+      const [jData, hData] = await Promise.all([
+        getJudgesData(true),
+        fetchHolidaysData(new Date().getFullYear()),
+      ]);
+      if (jData && jData.length > 0) {
+        setJudgesData(jData);
+        setSelectedJudgeIndex((prev) => (prev >= jData.length ? 0 : prev));
+      }
+      if (hData) {
+        setHolidaysData(hData.holidays);
+        setCalendarConfig(hData.calendarConfig);
+      }
+    } catch (e) {
+      console.log("Failed to refresh live data", e);
+    } finally {
+      setRefreshing(false);
+    }
   }, []);
 
   const [splashVisible, setSplashVisible] = useState(true);

@@ -32,8 +32,12 @@ const getValueKey = (value) => {
     "Judicial Service": "judicial_service",
     "Principal Seat": "principal_seat",
     "Itanagar Bench": "itanagar_bench",
+    "Itanagar Permanent Bench": "itanagar_bench",
     "Aizawl Bench": "aizawl_bench",
-    "Kohima Bench": "kohima_bench"
+    "Aizawl Bench, Aizawl": "aizawl_bench",
+    "Aizawl": "aizawl_bench",
+    "Kohima Bench": "kohima_bench",
+    "Kohima": "kohima_bench"
   };
   return map[normalizedValue];
 };
@@ -75,7 +79,7 @@ export const PortfolioModal = ({ visible, onClose, judge }) => {
           </TouchableOpacity>
         </View>
         <ScrollView style={styles.scrollArea} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-          <Text style={styles.portfolioName}>{judge?.name?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().replace(/,?\s*chief justice/gi, '').trim()}</Text>
+          <Text style={styles.portfolioName}>{decodeHtmlEntities(judge?.name || "").replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().replace(/,?\s*chief justice/gi, '').trim()}</Text>
           {roleText ? <Text style={styles.portfolioRole}>{roleText}</Text> : null}
           {judge?.biography && judge.biography !== placeholderBio ? (
             <>
@@ -101,7 +105,7 @@ export const PortfolioModal = ({ visible, onClose, judge }) => {
               return (
                 <View key={row.label} style={styles.tableRow}>
                   <Text style={styles.tableLabel}>{labelKey ? t(`judge_details.${labelKey}`) : row.label}</Text>
-                  <Text style={styles.tableValue}>{valueKey ? t(`common.${valueKey}`) : row.value}</Text>
+                  <Text style={styles.tableValue}>{valueKey ? t(`common.${valueKey}`) : decodeHtmlEntities(row.value || "")}</Text>
                 </View>
               );
             })}

@@ -1,4 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { decodeHtmlEntities } from '../utils/decodeHtmlEntities';
+
+const JUDGES_URL = 'https://ghconline.gov.in/index.php/honble-the-chief-justice-sitting-judges/';
+const FETCH_TIMEOUT_MS = 15000;
 
 const JUDGES_STORAGE_KEY = '@ghc_judges_data';
 const JUDGES_LAST_FETCH_KEY = '@ghc_judges_last_fetch';
@@ -9,17 +13,32 @@ const CACHE_DURATION = 7 * 24 * 60 * 60 * 1000; // 7 days in milliseconds
  * This will parse the HTML and extract judge information
  */
 const fetchJudgesFromWebsite = async () => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
     try {
-        const response = await fetch('https://ghconline.gov.in/index.php/honble-the-chief-justice-sitting-judges/');
+        const response = await fetch(JUDGES_URL, {
+            method: 'GET',
+            cache: 'no-store',
+            headers: { Accept: 'text/html,application/xhtml+xml' },
+            signal: controller.signal,
+        });
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status} fetching judges`);
+        }
         const html = await response.text();
 
-        // Parse the HTML to extract judges data
+        // Parse live HTML to extract judges data
         const judges = parseJudgesFromHTML(html);
+        if (!judges || judges.length === 0) {
+            throw new Error('No judges found in live HTML response');
+        }
 
         return judges;
     } catch (error) {
         console.error('Error fetching judges from website:', error);
         throw error;
+    } finally {
+        clearTimeout(timeoutId);
     }
 };
 
@@ -43,7 +62,7 @@ const parseJudgesFromHTML = (html) => {
             if (!nameMatch) continue;
 
             // Clean up name (remove newline, tabs, extra spaces)
-            let name = nameMatch[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+            let name = decodeHtmlEntities(nameMatch[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 
             // 3. Extract Avatar
             // style="background: url(https://...);"
@@ -64,8 +83,8 @@ const parseJudgesFromHTML = (html) => {
             const bioMatch = /<div class="su-tabs-pane[^"]*"\s*data-title=".*?Profile.*?">([\s\S]*?)<\/div>/i.exec(block);
             let biography = '';
             if (bioMatch) {
-                biography = bioMatch[1]
-                    .replace(/<[^>]+>/g, ' ') // Remove tags
+                biography = decodeHtmlEntities(bioMatch[1]
+                    .replace(/<[^>]+>/g, ' ')) // Remove tags
                     .replace(/\s+/g, ' ')     // Normalize whitespace
                     .trim();
             }
@@ -92,8 +111,8 @@ const parseJudgesFromHTML = (html) => {
                     }
 
                     if (cells.length >= 2) {
-                        const label = cells[0].replace(/:$/, '').trim();
-                        const value = cells[1].trim();
+                        const label = decodeHtmlEntities(cells[0]).replace(/:$/, '').replace(/\s+/g, ' ').trim();
+                        const value = decodeHtmlEntities(cells[1]).replace(/\s+/g, ' ').trim();
                         // Map label to standard format
                         let cleanLabel = label;
                         if (label.includes("Parent High Court")) cleanLabel = "Parent High Court";
@@ -177,7 +196,7 @@ const saveJudgesData = async (judges) => {
 /**
  * Load judges data from local storage
  */
-const loadJudgesData = async () => {
+export const loadCachedJudgesData = async () => {
     try {
         const data = await AsyncStorage.getItem(JUDGES_STORAGE_KEY);
         return data ? JSON.parse(data) : null;
@@ -209,13 +228,13 @@ const isCacheValid = async () => {
  * Get judges data - will fetch from cache or website
  * This is the main function to use in your app
  */
-export const getJudgesData = async (forceRefresh = false) => {
+export const getJudgesData = async (forceRefresh = true) => {
     try {
         // Check if we have valid cached data
         if (!forceRefresh) {
             const isValid = await isCacheValid();
             if (isValid) {
-                const cachedData = await loadJudgesData();
+                const cachedData = await loadCachedJudgesData();
                 if (cachedData && cachedData.length > 0) {
                     console.log('Using cached judges data');
                     return cachedData;
@@ -237,7 +256,7 @@ export const getJudgesData = async (forceRefresh = false) => {
         console.error('Error getting judges data:', error);
 
         // Fallback to cached data even if expired
-        const cachedData = await loadJudgesData();
+        const cachedData = await loadCachedJudgesData();
         if (cachedData && cachedData.length > 0) {
             console.log('Using cached judges data as fallback');
             return cachedData;
@@ -268,7 +287,7 @@ export const clearJudgesCache = async () => {
 export const initializeJudgesData = async () => {
     try {
         console.log('Initializing judges data...');
-        const judges = await getJudgesData();
+        const judges = await getJudgesData(true);
         console.log(`Judges data initialized with ${judges.length} judges`);
         return judges;
     } catch (error) {

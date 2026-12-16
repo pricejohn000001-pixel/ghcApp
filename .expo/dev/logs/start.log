@@ -1502,3 +1502,15 @@
 {"_e":"metro:client_log","_t":1793700070317,"level":"log","data":["Using cached judges data as fallback"]}
 {"_e":"metro:client_log","_t":1793700070318,"level":"log","data":["Judges data initialized with 24 judges"]}
 {"_e":"metro:client_log","_t":1793700071172,"level":"error","data":["Error in fetchHolidaysData:","[Error: Failed to fetch holidays: 500]"]}
+{"_e":"root:init","_t":1797408359665,"format":"v0-jsonl","version":"56.1.21"}
+{"_e":"devserver:start","_t":1797408359830,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1797408369116,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1797408394838,"atlas":false,"workers":6,"host":"::","port":8081}
+{"_e":"root:init","_t":1797408511206,"format":"v0-jsonl","version":"56.1.21"}
+{"_e":"devserver:start","_t":1797408511271,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1797408512671,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1797408532466,"atlas":false,"workers":6,"host":"::","port":8081}
+{"_e":"root:init","_t":1797408574104,"format":"v0-jsonl","version":"56.1.21"}
+{"_e":"devserver:start","_t":1797408574164,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1797408575329,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1797408593774,"atlas":false,"workers":6,"host":"::","port":8081}
