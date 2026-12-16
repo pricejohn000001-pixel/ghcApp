@@ -108,7 +108,9 @@
     "registry": { "title": "বৰ্তমান পঞ্জীয়ন", "subtitle": "পঞ্জীয়ন দাখিলসমূহ" },
     "district_courts": { "title": "জিলা আদালতসমূহ", "subtitle": "জিলা আদালতৰ তথ্য বিচাৰক" },
     "recruitments": { "title": "নিযুক্তি", "subtitle": "খালী পদ আৰু জাননীসমূহ" },
-    "ebooks": { "title": "ই-কিতাপ", "subtitle": "ডিজিটেল সমলসমূহ প্ৰৱেশ কৰক" }
+    "ebooks": { "title": "ই-কিতাপ", "subtitle": "ডিজিটেল সমলসমূহ প্ৰৱেশ কৰক" },
+    "mact_cal": { "title": "এম.এ.চি.টি. কেলকুলেটৰ", "subtitle": "এম.এ.চি.টি. ক্ষতিপূৰণ গণনা কৰক" },
+    "case_display": { "title": "কেছ ডিস্প্লে", "subtitle": "আদালতৰ লাইভ ডিস্প্লে এপ" }
   },
   "holiday_tags": {
     "All": "সকলো",

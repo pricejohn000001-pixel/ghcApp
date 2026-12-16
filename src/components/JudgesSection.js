@@ -2,9 +2,10 @@ import React, { useCallback, useMemo, useRef } from "react";
 import { Dimensions, Image, StyleSheet, Text, TouchableOpacity, View, Animated } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Ionicons } from "@expo/vector-icons";
-import { useAppTheme } from "../theme";
+import { useAppTheme, withAlpha } from "../theme";
 
 const { width } = Dimensions.get("window");
+const japi = require("../assets/japi.png");
 
 const getRoleKey = (title) => {
   const normalizedTitle = String(title || "").trim();
@@ -50,6 +51,9 @@ const JudgeCard = React.memo(({ item, onPortfolio, t, colors, styles }) => {
 
   return (
     <TouchableOpacity style={styles.judgeCard} onPress={onPortfolio} activeOpacity={0.9}>
+      <View style={styles.cardDecorWrap} pointerEvents="none">
+        <Image source={japi} style={styles.cardDecorImage} resizeMode="contain" />
+      </View>
       <View style={styles.imageContainer}>
         {showAvatar ? (
           <>
@@ -77,8 +81,9 @@ const JudgeCard = React.memo(({ item, onPortfolio, t, colors, styles }) => {
         <Text style={styles.judgeName}>{item.name?.replace(", Chief Justice", "")}</Text>
         {roleText ? <Text style={styles.judgeRole}>{roleText}</Text> : null}
         <View style={styles.portfolioButton}>
-          <Ionicons name="briefcase" size={16} color={colors.accent} />
+          <Ionicons name="briefcase" size={15} color={colors.accent} />
           <Text style={styles.portfolioLabel}>{t("home.portfolio")}</Text>
+          <Ionicons name="arrow-forward" size={15} color={colors.accent} />
         </View>
       </View>
     </TouchableOpacity>
@@ -120,6 +125,7 @@ export const JudgesSection = ({ judges, selectedIndex, onSelect, onPortfolio }) 
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionTitle}>{t("home.judges_title")}</Text>
+        <View style={styles.headerLine} />
         <Text style={styles.sectionSub}>{t("home.judges_subtitle")}</Text>
       </View>
 
@@ -172,9 +178,14 @@ const createStyles = (colors, radius, spacing, fonts, cardWidth) =>
     },
     sectionHeader: {
       flexDirection: "row",
-      justifyContent: "space-between",
       alignItems: "center",
+      gap: spacing.md,
       paddingHorizontal: spacing.lg,
+    },
+    headerLine: {
+      flex: 1,
+      height: 1,
+      backgroundColor: withAlpha(colors.accent, 0.55),
     },
     sectionTitle: { color: colors.textPrimary, fontSize: 18, fontFamily: fonts.heading },
     sectionSub: { color: colors.textSecondary, fontSize: 12, fontFamily: fonts.body },
@@ -207,6 +218,19 @@ const createStyles = (colors, radius, spacing, fonts, cardWidth) =>
     skeletonLoader: {
       backgroundColor: colors.border,
     },
+    cardDecorWrap: {
+      ...StyleSheet.absoluteFillObject,
+      borderRadius: radius.xl,
+      overflow: "hidden",
+    },
+    cardDecorImage: {
+      position: "absolute",
+      right: -55,
+      bottom: -65,
+      width: 170,
+      height: 170,
+      opacity: 0.16,
+    },
     judgeInfo: { flex: 1 },
     judgeName: { color: colors.textPrimary, fontSize: 17, lineHeight: 22, fontFamily: fonts.heading },
     judgeRole: { color: colors.textSecondary, marginTop: 4, fontSize: 12, fontFamily: fonts.body },
@@ -215,15 +239,15 @@ const createStyles = (colors, radius, spacing, fonts, cardWidth) =>
       alignItems: "center",
       marginTop: 12,
       backgroundColor: colors.cardAlt,
-      paddingHorizontal: 12,
-      paddingVertical: 9,
+      paddingHorizontal: 14,
+      paddingVertical: 8,
       borderRadius: 999,
       alignSelf: "flex-start",
       gap: 6,
       borderWidth: 1,
-      borderColor: colors.borderSoft,
+      borderColor: withAlpha(colors.accent, 0.5),
     },
-    portfolioLabel: { color: colors.accent, fontFamily: fonts.bodyBold },
+    portfolioLabel: { color: colors.accent, fontFamily: fonts.heading, fontSize: 15 },
     sliderWrap: { paddingTop: spacing.sm, alignItems: "center" },
     sliderTrack: { height: 6, borderRadius: 999, backgroundColor: colors.border, opacity: 0.8, position: "relative" },
     sliderFill: { position: "absolute", height: 6, borderRadius: 999, backgroundColor: colors.accent },

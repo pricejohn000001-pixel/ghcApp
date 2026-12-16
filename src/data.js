@@ -651,6 +651,8 @@ export const serviceCards = [
   { id: "statistics", icon: "bar-chart" },
   { id: "justice_clock", icon: "time" },
   { id: "virtual_justice_clock_principal", icon: "desktop" },
+  { id: "mact_cal", icon: "calculator" },
+  { id: "case_display", icon: "server" },
 ];
 
 export const holidayTags = [

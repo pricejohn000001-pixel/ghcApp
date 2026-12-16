@@ -35,12 +35,6 @@ export const HomeContent = ({
       ListHeaderComponent={
         <>
           <HeroBanner />
-          <JudgesSection
-            judges={judges}
-            selectedIndex={selectedJudgeIndex}
-            onSelect={onSelectJudge}
-            onPortfolio={onOpenPortfolio}
-          />
           <ServicesGrid services={services} onServicePress={onServicePress} />
           <View onLayout={(e) => setHolidaysY(e.nativeEvent.layout.y)}>
              <HolidaysSection 
@@ -51,6 +45,12 @@ export const HomeContent = ({
                 sectionY={holidaysY}
              />
           </View>
+          <JudgesSection
+            judges={judges}
+            selectedIndex={selectedJudgeIndex}
+            onSelect={onSelectJudge}
+            onPortfolio={onOpenPortfolio}
+          />
           <Footer onAbout={onAbout} onContact={onContact} />
         </>
       }

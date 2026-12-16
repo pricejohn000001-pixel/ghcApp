@@ -4,7 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "../theme";
 
-export const BottomNav = ({ onHome, onMactCal, onCaseDisplay, onBack, onForward, disableBack, disableForward, activeTab }) => {
+export const BottomNav = ({ onHome, onBack, onForward, disableBack, disableForward, activeTab }) => {
   const { colors, spacing, fonts } = useAppTheme();
   const { t } = useTranslation();
   const styles = React.useMemo(() => createStyles(colors, spacing, fonts), [colors, spacing, fonts]);
@@ -15,14 +15,6 @@ export const BottomNav = ({ onHome, onMactCal, onCaseDisplay, onBack, onForward,
       <TouchableOpacity style={styles.navItem} activeOpacity={0.8} onPress={onHome}>
         <Ionicons name="home" size={20} color={activeTab === 'home' ? colors.accent : inactiveColor} />
         <Text style={[styles.navText, activeTab === 'home' && styles.activeText]}>{t("nav.home")}</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.navItem} activeOpacity={0.8} onPress={onMactCal}>
-        <Ionicons name="calculator" size={20} color={activeTab === 'mactCal' ? colors.accent : inactiveColor} />
-        <Text style={[styles.navText, activeTab === 'mactCal' && styles.activeText]}>{t("nav.mact_cal")}</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.navItem} activeOpacity={0.8} onPress={onCaseDisplay}>
-        <Ionicons name="server" size={20} color={inactiveColor} />
-        <Text style={styles.navText}>{t("nav.case_display")}</Text>
       </TouchableOpacity>
 
       <TouchableOpacity

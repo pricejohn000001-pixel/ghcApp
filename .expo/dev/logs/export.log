@@ -467,3 +467,11 @@
 {"_e":"metro:bundling:done","_t":1793703925288,"id":"1","total":814,"ms":17609.3432}
 {"_e":"metro:bundling:progress","_t":1793703925288,"id":"2","progress":0.999,"total":813,"current":813}
 {"_e":"metro:bundling:done","_t":1793703930394,"id":"2","total":813,"ms":22714.9627}
+{"_e":"root:init","_t":1797415857889,"format":"v0-jsonl","version":"56.1.21"}
+{"_e":"env:mode","_t":1797415859039,"nodeEnv":"production","babelEnv":"production","mode":"production"}
+{"_e":"env:load","_t":1797415859047,"mode":"production","files":["../..\\..\\.env"],"env":{}}
+{"_e":"devserver:start","_t":1797415859520,"mode":"production","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":true}
+{"_e":"metro:config","_t":1797415861048,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":true,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1797415861805,"atlas":false,"workers":6,"host":null,"port":null}
+{"_e":"metro:bundling:started","_t":1797415863014,"id":"1","platform":"android","environment":null,"entry":"node_modules\\expo\\AppEntry.js"}
+{"_e":"metro:bundling:done","_t":1797415893463,"id":"1","total":813,"ms":30449.2033}

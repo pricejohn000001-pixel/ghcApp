@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import { Linking, Animated, Dimensions, PanResponder, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import { FontAwesome6 } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { CalendarGrid } from "./CalendarGrid";
 import { useAppTheme, withAlpha } from "../theme";
@@ -247,6 +248,8 @@ export const HolidaysSection = ({ tags, holidays, calendarConfig, parentScrollRe
           Linking.openURL(url);
         }}
       >
+        <FontAwesome6 name="file-pdf" size={20} color="#FFFFFF" />
+        <View style={styles.pdfDivider} />
         <Text style={styles.pdfText}>{t("home.download_holiday_list")}</Text>
       </TouchableOpacity>
     </View>
@@ -356,9 +359,18 @@ const createStyles = (colors, radius, spacing, fonts) =>
       backgroundColor: colors.accent,
       borderRadius: radius.lg,
       paddingVertical: 14,
+      paddingHorizontal: spacing.lg,
+      flexDirection: "row",
       alignItems: "center",
+      justifyContent: "center",
+      gap: spacing.md,
       marginTop: spacing.md,
       marginBottom: spacing.lg,
+    },
+    pdfDivider: {
+      width: 1,
+      height: 20,
+      backgroundColor: withAlpha("#FFFFFF", 0.65),
     },
     pdfText: { color: colors.textInverse, fontFamily: fonts.bodyBold },
   });

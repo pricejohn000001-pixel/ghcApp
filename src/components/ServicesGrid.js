@@ -12,7 +12,7 @@ export const ServicesGrid = ({ services = [], onServicePress }) => {
   const styles = React.useMemo(() => createStyles(colors, radius, spacing, fonts), [colors, radius, spacing, fonts]);
 
   return (
-    <View style={[styles.section, { paddingTop: 0 }]}>
+    <View style={styles.section}>
       <View style={styles.grid}>
         {Array.isArray(services) && services.map((card) => (
           <TouchableOpacity

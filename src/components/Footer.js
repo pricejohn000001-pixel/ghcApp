@@ -1,7 +1,8 @@
 import React from "react";
 import { Linking, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useAppTheme } from "../theme";
+import { LinearGradient } from "expo-linear-gradient";
+import { useAppTheme, withAlpha } from "../theme";
 import { useTranslation } from "react-i18next";
 
 const SOCIAL_LINKS = {
@@ -36,20 +37,35 @@ const openSocialLink = async ({ appUrl, webUrl }) => {
 };
 
 export const Footer = ({ onAbout, onContact }) => {
-  const { colors, radius, spacing } = useAppTheme();
+  const { colors, radius, spacing, fonts } = useAppTheme();
   const { t } = useTranslation();
-  const styles = React.useMemo(() => createStyles(colors, radius, spacing), [colors, radius, spacing]);
+  const styles = React.useMemo(() => createStyles(colors, radius, spacing, fonts), [colors, radius, spacing, fonts]);
 
   return (
     <View style={styles.footer}>
+      <LinearGradient
+        colors={["transparent", withAlpha(colors.accent, 0.45), "transparent"]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={styles.horizontalDivider}
+      />
       <View style={styles.linksRow}>
-        <TouchableOpacity activeOpacity={0.85} onPress={onAbout}>
+        <TouchableOpacity style={styles.linkButton} activeOpacity={0.85} onPress={onAbout}>
+          <Ionicons name="information-circle-outline" size={19} color={colors.accent} />
           <Text style={styles.footerLink}>{t("footer.about")}</Text>
         </TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.85} onPress={onContact}>
+        <View style={styles.verticalDivider} />
+        <TouchableOpacity style={styles.linkButton} activeOpacity={0.85} onPress={onContact}>
+          <Ionicons name="mail-outline" size={19} color={colors.accent} />
           <Text style={styles.footerLink}>{t("footer.contact")}</Text>
         </TouchableOpacity>
       </View>
+      <LinearGradient
+        colors={["transparent", withAlpha(colors.accent, 0.45), "transparent"]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={styles.horizontalDivider}
+      />
       <View style={styles.metaContainer}>
         <Text style={styles.footerMeta}>
           {t("footer.meta_pre")}
@@ -85,7 +101,7 @@ export const Footer = ({ onAbout, onContact }) => {
   );
 };
 
-const createStyles = (colors, radius, spacing) =>
+const createStyles = (colors, radius, spacing, fonts) =>
   StyleSheet.create({
     footer: {
       padding: spacing.lg,
@@ -93,8 +109,26 @@ const createStyles = (colors, radius, spacing) =>
       gap: spacing.xs,
       backgroundColor: colors.footer,
     },
-    linksRow: { flexDirection: "row", gap: spacing.lg, flexWrap: "wrap", justifyContent: "center" },
-    footerLink: { color: colors.textPrimary, fontWeight: "700" },
+    horizontalDivider: { width: "100%", height: 1 },
+    linksRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: spacing.lg,
+      paddingVertical: spacing.md,
+      flexWrap: "wrap",
+    },
+    linkButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing.xs + 2,
+    },
+    verticalDivider: {
+      width: 1,
+      height: 18,
+      backgroundColor: withAlpha(colors.accent, 0.55),
+    },
+    footerLink: { color: colors.textPrimary, fontFamily: fonts.heading, fontSize: 15 },
     metaContainer: { alignItems: "center", marginTop: 8, paddingHorizontal: spacing.md },
     footerMeta: { color: colors.textMuted, textAlign: "center", fontSize: 11, lineHeight: 16 },
     linkText: { color: colors.accent, textDecorationLine: "underline" },

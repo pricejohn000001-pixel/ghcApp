@@ -10,7 +10,7 @@ import { formatLocalizedNumber } from "../utils/localization";
 const logo = require("../assets/logo.png");
 const japi = require("../assets/japi.png");
 
-export const Header = ({ onMenu, onSearch, scrollY, isHome }) => {
+export const Header = ({ onMenu, onSearch, scrollY, isHome, showSearch = false }) => {
   const { theme, colors, radius, spacing, fonts } = useAppTheme();
   const { t, i18n } = useTranslation();
   const monthNames = t("months", { returnObjects: true });
@@ -79,7 +79,8 @@ export const Header = ({ onMenu, onSearch, scrollY, isHome }) => {
           </View>
         </Animated.View>
       )}
-      <Animated.View
+      {showSearch && (
+        <Animated.View
         style={{
           marginTop: isHome 
             ? (scrollY
@@ -100,6 +101,7 @@ export const Header = ({ onMenu, onSearch, scrollY, isHome }) => {
           <Text style={styles.searchText}>{t("search.trigger", "Search cases, orders, cause list...")}</Text>
         </TouchableOpacity>
       </Animated.View>
+      )}
     </LinearGradient>
   );
 };

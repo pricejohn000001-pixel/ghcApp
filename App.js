@@ -260,6 +260,14 @@ function AppContent() {
       setDrawerOpen(true);
       return;
     }
+    if (id === "mact_cal") {
+      addToHistory({ type: 'webview', url: "https://ghcservices.assam.gov.in/mact/mact_cal.php" });
+      return;
+    }
+    if (id === "case_display") {
+      Linking.openURL("https://play.google.com/store/apps/details?id=com.case_display_app&pcampaignid=web_share");
+      return;
+    }
     addToHistory({ type: 'webview', url: "https://ghconline.gov.in/" });
   };
 
@@ -319,13 +327,11 @@ function AppContent() {
 
       <BottomNav
         onHome={handleHome}
-        onMactCal={() => addToHistory({ type: 'webview', url: "https://ghcservices.assam.gov.in/mact/mact_cal.php" })}
-        onCaseDisplay={() => Linking.openURL("https://play.google.com/store/apps/details?id=com.case_display_app&pcampaignid=web_share")}
         onBack={handleBack}
         onForward={handleForward}
         disableBack={historyIndex === 0 && (!showWebView || !canGoBack)}
         disableForward={historyIndex === history.length - 1 && (!showWebView || !canGoForward)}
-        activeTab={currentState.type === 'home' ? 'home' : (showWebView && currentUrl === "https://ghcservices.assam.gov.in/mact/mact_cal.php") ? 'mactCal' : (showCaseHistory || showCaseDetails) ? 'caseHistory' : null}
+        activeTab={currentState.type === 'home' ? 'home' : (showCaseHistory || showCaseDetails) ? 'caseHistory' : null}
       />
       <DrawerMenu
         visible={drawerOpen}

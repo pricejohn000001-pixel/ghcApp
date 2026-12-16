@@ -110,7 +110,9 @@
     "registry": { "title": "Present Registry", "subtitle": "Registry submissions" },
     "district_courts": { "title": "District Courts", "subtitle": "Find district court info" },
     "recruitments": { "title": "Recruitments", "subtitle": "Open positions & notices" },
-    "ebooks": { "title": "eBooks", "subtitle": "Access digital resources" }
+    "ebooks": { "title": "eBooks", "subtitle": "Access digital resources" },
+    "mact_cal": { "title": "MACT Calculator", "subtitle": "Calculate MACT compensation" },
+    "case_display": { "title": "Case Display", "subtitle": "Live court display board app" }
   },
   "holiday_tags": {
     "All": "All",
