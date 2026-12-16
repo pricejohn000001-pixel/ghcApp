@@ -15,13 +15,20 @@ const getRoleKey = (title) => {
 };
 
 const JudgeCard = React.memo(({ item, onPortfolio, t, colors, styles }) => {
-  const [imageLoading, setImageLoading] = React.useState(true);
+  const hasAvatar = Boolean(item?.avatar && item.avatar.trim());
+  const [imageFailed, setImageFailed] = React.useState(false);
+  const showAvatar = hasAvatar && !imageFailed;
+  const [imageLoading, setImageLoading] = React.useState(showAvatar);
+  React.useEffect(() => {
+    setImageFailed(false);
+    setImageLoading(hasAvatar);
+  }, [hasAvatar, item?.avatar]);
   const fadeAnim = useRef(new Animated.Value(0.3)).current;
   const roleKey = getRoleKey(item?.title);
   const roleText = roleKey ? t(`common.${roleKey}`) : item?.title;
 
   React.useEffect(() => {
-    if (imageLoading) {
+    if (showAvatar && imageLoading) {
       Animated.loop(
         Animated.sequence([
           Animated.timing(fadeAnim, {
@@ -39,22 +46,31 @@ const JudgeCard = React.memo(({ item, onPortfolio, t, colors, styles }) => {
     } else {
       fadeAnim.stopAnimation();
     }
-  }, [imageLoading, fadeAnim]);
+  }, [showAvatar, imageLoading, fadeAnim]);
 
   return (
     <TouchableOpacity style={styles.judgeCard} onPress={onPortfolio} activeOpacity={0.9}>
       <View style={styles.imageContainer}>
-        <Image
-          source={{ uri: item.avatar }}
-          style={styles.judgeImage}
-          progressiveRenderingEnabled
-          loadingIndicatorSource={{ uri: item.avatar }}
-          loading="lazy"
-          onLoadStart={() => setImageLoading(true)}
-          onLoadEnd={() => setImageLoading(false)}
-        />
-        {imageLoading && (
-          <Animated.View style={[StyleSheet.absoluteFill, styles.skeletonLoader, { opacity: fadeAnim }]} />
+        {showAvatar ? (
+          <>
+            <Image
+              source={{ uri: item.avatar }}
+              style={styles.judgeImage}
+              progressiveRenderingEnabled
+
+
+              onLoadStart={() => setImageLoading(true)}
+              onError={() => { setImageFailed(true); setImageLoading(false); }}
+              onLoadEnd={() => setImageLoading(false)}
+            />
+            {imageLoading && (
+              <Animated.View style={[StyleSheet.absoluteFill, styles.skeletonLoader, { opacity: fadeAnim }]} />
+            )}
+          </>
+        ) : (
+          <View style={styles.avatarFallback}>
+            <Ionicons name="person" size={44} color={colors.textSecondary} />
+          </View>
         )}
       </View>
       <View style={styles.judgeInfo}>
@@ -187,6 +203,7 @@ const createStyles = (colors, radius, spacing, fonts, cardWidth) =>
       overflow: "hidden",
     },
     judgeImage: { width: "100%", height: "100%", resizeMode: "cover" },
+    avatarFallback: { flex: 1, justifyContent: "center", alignItems: "center" },
     skeletonLoader: {
       backgroundColor: colors.border,
     },

@@ -21,7 +21,7 @@ export const judge = {
   ],
 };
 
-const placeholderAvatar = "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=400&h=500&fit=crop";
+
 export const placeholderBio = "Biography placeholder.";
 
 export const judges = [
@@ -500,7 +500,7 @@ export const judges = [
     id: "robin_phukan",
     name: "Hon’ble Mr. Justice Robin Phukan",
     title: "",
-    avatar: placeholderAvatar,
+    avatar: "",
     biography: placeholderBio,
     details: [
       { label: "Parent High Court", value: "Gauhati" },
@@ -518,7 +518,7 @@ export const judges = [
     id: "unni_krishnan_nair",
     name: "Hon’ble Mr. Justice N. Unni Krishnan Nair",
     title: "",
-    avatar: placeholderAvatar,
+    avatar: "",
     biography: placeholderBio,
     details: [
       { label: "Parent High Court", value: "Gauhati" },
@@ -536,7 +536,7 @@ export const judges = [
     id: "yarenjungla_longkumer",
     name: "Hon’ble Mrs. Justice Yarenjungla Longkumer",
     title: "",
-    avatar: placeholderAvatar,
+    avatar: "",
     biography: placeholderBio,
     details: [
       { label: "Parent High Court", value: "Gauhati" },
@@ -554,7 +554,7 @@ export const judges = [
     id: "shamima_jahan",
     name: "Hon’ble Mrs. Justice Shamima Jahan",
     title: "",
-    avatar: placeholderAvatar,
+    avatar: "",
     biography: placeholderBio,
     details: [
       { label: "Parent High Court", value: "Gauhati" },
@@ -572,7 +572,7 @@ export const judges = [
     id: "anjan_moni_kalita",
     name: "Hon’ble Mr. Justice Anjan Moni Kalita",
     title: "",
-    avatar: placeholderAvatar,
+    avatar: "",
     biography: placeholderBio,
     details: [
       { label: "Parent High Court", value: "Gauhati" },
@@ -590,7 +590,7 @@ export const judges = [
     id: "rajesh_mazumdar",
     name: "Hon’ble Mr. Justice Rajesh Mazumdar",
     title: "",
-    avatar: placeholderAvatar,
+    avatar: "",
     biography: placeholderBio,
     details: [
       { label: "Parent High Court", value: "Gauhati" },
@@ -608,7 +608,7 @@ export const judges = [
     id: "sanjeev_kumar_sharma",
     name: "Hon’ble Mr. Justice Sanjeev Kumar Sharma",
     title: "",
-    avatar: placeholderAvatar,
+    avatar: "",
     biography: placeholderBio,
     details: [
       { label: "Parent High Court", value: "Gauhati" },
